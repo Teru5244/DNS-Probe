@@ -1,0 +1,50 @@
+# Public resolvers
+
+cloudflare:
+  display_name: "Cloudflare Public DNS (1.1.1.1)"
+  enabled: true
+  doh_url: https://cloudflare-dns.com/dns-query
+  dot_host: 1.1.1.1
+  dot_port: 853
+  dot_sni: "cloudflare-dns.com"
+  odoh_target_url: "https://odoh.cloudflare-dns.com"
+  odoh_relay_url: "https://odoh-relay.edgecompute.app"
+  ipv6: "2606:4700:4700::1111"
+  notes: "The OG. ODoH relay provided by Fastly Edge Compute."
+
+google:
+  display_name: "Google"
+  enabled: true
+  doh_url: https://dns.google/dns-query
+  dot_host: 8.8.8.8
+  dot_port: 853
+  dot_sni: dns.google
+  odoh_target_url: ""
+  odoh_relay_url: ""
+  ipv6: 2001:4860:4860::8888
+  notes: "Large-scale, widely used; strong global presence. No ODoH support."
+
+quad9:
+  display_name: "Quad9 (9.9.9.9)"
+  enabled: true
+  doh_url: https://dns.quad9.net/dns-query
+  dot_host: 9.9.9.9
+  dot_port: 853
+  dot_sni: dns.quad9.net
+  odoh_target_url: ""
+  odoh_relay_url: ""
+  ipv6: 2620:fe::fe
+  notes: "Security filtering; global anycast; non-profit. No ODoH support."
+
+# ODoH-capable resolvers
+cloudflare_odoh_alt:
+  display_name: "Cloudflare ODoH (via Fastly relay)"
+  enabled: false
+  doh_url: https://cloudflare-dns.com/dns-query
+  dot_host: 1.1.1.1
+  dot_port: 853
+  dot_sni: "cloudflare-dns.com"
+  odoh_target_url: "https://odoh.cloudflare-dns.com"
+  odoh_relay_url: "https://odoh.fastly-edge.com/relay"
+  ipv6: "2606:4700:4700::1111"
+  notes: "ODoH with Fastly as relay for better privacy separation."
